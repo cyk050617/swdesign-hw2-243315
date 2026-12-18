@@ -20,3 +20,17 @@ def test_seats_only_available():
     ids = [s["id"] for s in body["seats"]]
     assert ids == ["A1", "A3", "B1", "B3"]
     assert body["count"] == 4
+
+
+def test_floor_flag_off_by_default(monkeypatch):
+    monkeypatch.delenv("FEATURE_FLOOR", raising=False)
+    body = client().get("/seats").get_json()
+    assert all("floor" not in s for s in body["seats"])
+    assert client().get("/health").get_json()["features"]["floor"] is False
+
+
+def test_floor_flag_on(monkeypatch):
+    monkeypatch.setenv("FEATURE_FLOOR", "1")
+    body = client().get("/seats").get_json()
+    assert [s["floor"] for s in body["seats"]] == [1, 1, 2, 2]
+    assert client().get("/health").get_json()["features"]["floor"] is True
