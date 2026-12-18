@@ -19,7 +19,7 @@ def test_seats_only_available():
     body = res.get_json()
     ids = [s["id"] for s in body["seats"]]
     assert ids == ["A1", "A3", "B1", "B3"]
-    assert body["count"] == 4
+    assert body["count"] == 5  # 일부러 틀린 기대값: 릴리스가 막히는지 확인용
 
 
 def test_floor_flag_off_by_default(monkeypatch):
