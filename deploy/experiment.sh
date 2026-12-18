@@ -13,7 +13,7 @@ SECS=15
 case "$mode" in
   bluegreen)
     ./switch.sh blue >/dev/null          # 시작 상태를 블루로 맞춤
-    ./measure.sh "http://127.0.0.1:${PROXY_PORT}/seats" $SECS "results/bluegreen.log" > results/bluegreen.txt &
+    ./measure.sh "http://127.0.0.1:${PROXY_PORT}/health" $SECS "results/bluegreen.log" > results/bluegreen.txt &
     mpid=$!
     sleep 3
     ./switch.sh green | tee results/bluegreen_switch.txt
@@ -22,7 +22,7 @@ case "$mode" in
     docker rm -f seat-inplace >/dev/null 2>&1 || true
     docker run -d --name seat-inplace -p "${INPLACE_PORT}:8000" "${IMAGE}:${BLUE_VERSION}" >/dev/null
     sleep 2
-    ./measure.sh "http://127.0.0.1:${INPLACE_PROXY_PORT}/seats" $SECS "results/inplace.log" > results/inplace.txt &
+    ./measure.sh "http://127.0.0.1:${INPLACE_PROXY_PORT}/health" $SECS "results/inplace.log" > results/inplace.txt &
     mpid=$!
     sleep 3
     t0=$(date +%s%N)

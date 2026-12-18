@@ -15,7 +15,7 @@ while [ "$(date +%s)" -lt "$end" ]; do
   total=$((total + 1))
   ver=$(grep -o '"version": *"[^"]*"' /tmp/measure_body.$$ 2>/dev/null | head -1)
   if [ "$code" != 200 ]; then fail=$((fail + 1)); fi
-  echo "$(date +%T.%3N) $code $ver" >> "$log"
+  ts=$(date +%T.%N); echo "${ts:0:12} $code $ver" >> "$log"
   sleep "$interval"
 done
 rm -f /tmp/measure_body.$$
